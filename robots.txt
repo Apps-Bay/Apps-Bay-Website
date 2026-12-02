@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://apps-bay.github.io/Apps-Bay-Website/sitemap.xml

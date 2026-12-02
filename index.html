@@ -1,176 +1,193 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="None">
-        
-        
-        <link rel="shortcut icon" href="img/favicon.ico">
-        <title>Apps Bay</title>
-        <link href="css/bootstrap.min.css" rel="stylesheet">
-        <link href="css/font-awesome.min.css" rel="stylesheet">
-        <link href="css/base.css" rel="stylesheet">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-        <script>hljs.highlightAll();</script> 
-    </head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; script-src 'self'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+  <title>Apps Bay — Utility &amp; Entertainment Mobile Apps</title>
+  <meta name="description" content="Official website of Apps Bay Limited (Apps Bay), a mobile application publisher for iOS and Android. Access privacy policies, data deletion instructions, licensing, and support.">
+  <link rel="canonical" href="https://apps-bay.github.io/Apps-Bay-Website/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Apps Bay Limited">
+  <meta property="og:title" content="Apps Bay — Utility &amp; Entertainment Mobile Apps">
+  <meta property="og:description" content="Official website of Apps Bay Limited, publisher of utility and entertainment apps for iOS and Android. Clear privacy policies, data deletion guidance, and direct user support.">
+  <meta property="og:url" content="https://apps-bay.github.io/Apps-Bay-Website/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://apps-bay.github.io/Apps-Bay-Website/#organization",
+        "name": "Apps Bay Limited",
+        "legalName": "Apps Bay Limited",
+        "alternateName": "Apps Bay",
+        "url": "https://apps-bay.github.io/Apps-Bay-Website/",
+        "email": "mailto:appsbayarea@gmail.com",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "appsbayarea@gmail.com",
+          "url": "https://apps-bay.github.io/Apps-Bay-Website/contact/"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://apps-bay.github.io/Apps-Bay-Website/#website",
+        "name": "Apps Bay",
+        "url": "https://apps-bay.github.io/Apps-Bay-Website/",
+        "publisher": {
+          "@id": "https://apps-bay.github.io/Apps-Bay-Website/#organization"
+        },
+        "inLanguage": "en"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <body class="homepage">
-        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
-            <div class="container">
-                <a class="navbar-brand" href=".">Apps Bay</a>
-                <!-- Expander button -->
-                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbar-collapse">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <!-- Expanded navigation -->
-                <div id="navbar-collapse" class="navbar-collapse collapse">
-                        <!-- Main navigation -->
-                        <ul class="nav navbar-nav">
-                            <li class="navitem active">
-                                <a href="." class="nav-link">Home</a>
-                            </li>
-                            <li class="navitem">
-                                <a href="license/" class="nav-link">License</a>
-                            </li>
-                            <li class="navitem">
-                                <a href="privacy/" class="nav-link">Privacy</a>
-                            </li>
-                            <li class="navitem">
-                                <a href="contact/" class="nav-link">Contact</a>
-                            </li>
-                        </ul>
-
-                    <ul class="nav navbar-nav ml-auto">
-                        <li class="nav-item">
-                            <a href="#" class="nav-link" data-toggle="modal" data-target="#mkdocs_search_modal">
-                                <i class="fa fa-search"></i> Search
-                            </a>
-                        </li>
-                            <li class="nav-item">
-                                <a rel="prev" class="nav-link disabled">
-                                    <i class="fa fa-arrow-left"></i> Previous
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a rel="next" href="license/" class="nav-link">
-                                    Next <i class="fa fa-arrow-right"></i>
-                                </a>
-                            </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <div class="container">
-            <div class="row">
-                    <div class="col-md-3"><div class="navbar-light navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
-    <div class="navbar-header">
-        <button type="button" class="navbar-toggler collapsed" data-toggle="collapse" data-target="#toc-collapse" title="Table of Contents">
-            <span class="fa fa-angle-down"></span>
-        </button>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img class="brand-mark" src="img/favicon.svg" alt="" width="28" height="28">
+        <span>Apps Bay</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./" aria-current="page">Home</a>
+        <a href="privacy/">Privacy</a>
+        <a href="license/">License</a>
+        <a href="contact/">Contact</a>
+      </nav>
     </div>
+  </header>
 
-    
-    <div id="toc-collapse" class="navbar-collapse collapse card bg-secondary">
-        <ul class="nav flex-column">
-            
-            <li class="nav-item" data-level="1"><a href="#apps-bay" class="nav-link">Apps Bay</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-        </ul>
-    </div>
-</div></div>
-                    <div class="col-md-9" role="main">
-
-<h1 id="apps-bay">Apps Bay</h1>
-<p>Apps Bay is always dedicated to deliver nice utility and fun entertainment apps to the people around the globe. </p>
-<p>Apps make you life easy!</p></div>
-            </div>
+  <main id="main-content">
+    <div class="container">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Apps Bay Limited &middot; Mobile App Publisher</p>
+        <h1 id="hero-title">Utility and entertainment apps built to make everyday life easier.</h1>
+        <p class="lead">Apps Bay Limited creates focused mobile applications for the Apple App Store and Google Play Store. We prioritize clear privacy disclosures, on-device storage, and responsive user support.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="privacy/">Read Privacy Policy</a>
+          <a class="btn btn-secondary" href="contact/">Contact Support</a>
         </div>
+      </section>
 
-        <footer class="col-md-12">
-            <hr>
-            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
-        </footer>
-        <script src="js/jquery-3.6.0.min.js"></script>
-        <script src="js/bootstrap.min.js"></script>
-        <script>
-            var base_url = ".",
-                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
-        </script>
-        <script src="js/base.js"></script>
-        <script src="search/main.js"></script>
+      <section class="section-block" aria-labelledby="resources-heading">
+        <h2 id="resources-heading">Documentation &amp; Support</h2>
+        <div class="card-grid">
+          <a class="card card-link" href="privacy/">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <h3 class="card-title">Privacy Policy</h3>
+            <p class="card-desc">Learn how our iOS and Android apps handle device data, advertising consent, GDPR, CCPA, and children’s privacy.</p>
+            <span class="card-action">View privacy policy &rarr;</span>
+          </a>
 
-        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title" id="searchModalLabel">Search</h4>
-                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
-            </div>
-            <div class="modal-body">
-                <p>From here you can search these documents. Enter your search terms below.</p>
-                <form>
-                    <div class="form-group">
-                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
-                    </div>
-                </form>
-                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
-            </div>
-            <div class="modal-footer">
-            </div>
+          <a class="card card-link" href="privacy/#data-deletion">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            </span>
+            <h3 class="card-title">Data Deletion</h3>
+            <p class="card-desc">Instructions for removing locally stored app data, resetting advertising identifiers, or requesting deletion of support emails.</p>
+            <span class="card-action">View deletion instructions &rarr;</span>
+          </a>
+
+          <a class="card card-link" href="contact/">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <h3 class="card-title">Support &amp; Contact</h3>
+            <p class="card-desc">Reach Apps Bay directly for app assistance, bug reports, feedback, privacy rights inquiries, or app review questions.</p>
+            <span class="card-action">Get in touch &rarr;</span>
+          </a>
+
+          <a class="card card-link" href="license/">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </span>
+            <h3 class="card-title">License &amp; Copyright</h3>
+            <p class="card-desc">Copyright notice, intellectual property terms, and contact details for written permission requests.</p>
+            <span class="card-action">Read license terms &rarr;</span>
+          </a>
         </div>
-    </div>
-</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
-                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
-            </div>
-            <div class="modal-body">
-              <table class="table">
-                <thead>
-                  <tr>
-                    <th style="width: 20%;">Keys</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="help shortcut"><kbd>?</kbd></td>
-                    <td>Open this help</td>
-                  </tr>
-                  <tr>
-                    <td class="next shortcut"><kbd>n</kbd></td>
-                    <td>Next page</td>
-                  </tr>
-                  <tr>
-                    <td class="prev shortcut"><kbd>p</kbd></td>
-                    <td>Previous page</td>
-                  </tr>
-                  <tr>
-                    <td class="search shortcut"><kbd>s</kbd></td>
-                    <td>Search</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="modal-footer">
-            </div>
-        </div>
-    </div>
-</div>
+      </section>
 
-    </body>
+      <section class="section-block" aria-labelledby="principles-heading">
+        <h2 id="principles-heading">Privacy &amp; Safety Standards</h2>
+        <div class="meta-panel">
+          <dl class="kv-list">
+            <div class="kv-item">
+              <dt>No Accounts Required</dt>
+              <dd>Our apps work without registration, login walls, or developer-hosted user accounts.</dd>
+            </div>
+            <div class="kv-item">
+              <dt>Local-First Storage</dt>
+              <dd>App settings, preferences, and progress stay on your device rather than on Apps Bay servers.</dd>
+            </div>
+            <div class="kv-item">
+              <dt>Respect for Consent Choices</dt>
+              <dd>Where ads appear, platform tracking permissions and regional consent choices are respected before ad requests.</dd>
+            </div>
+            <div class="kv-item">
+              <dt>Zero Tracking on This Website</dt>
+              <dd>This website loads no third-party scripts, sets no cookies, and runs no analytics or advertising trackers.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="publisher-heading">
+        <h2 id="publisher-heading">Publisher Details</h2>
+        <div class="meta-panel">
+          <dl class="kv-list">
+            <div class="kv-item">
+              <dt>Company / Data Controller</dt>
+              <dd>Apps Bay Limited</dd>
+            </div>
+            <div class="kv-item">
+              <dt>Platforms</dt>
+              <dd>Apple App Store &amp; Google Play Store</dd>
+            </div>
+            <div class="kv-item">
+              <dt>Support &amp; Privacy Email</dt>
+              <dd><a href="mailto:appsbayarea@gmail.com">appsbayarea@gmail.com</a></dd>
+            </div>
+            <div class="kv-item">
+              <dt>App-Specific Privacy Notices</dt>
+              <dd><a href="privacy/minguo-literature-android/">民国文学 (Android) Privacy Policy</a></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>&copy; 2022&ndash;2026 Apps Bay Limited. All rights reserved.</span>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="./">Home</a>
+          <a href="privacy/">Privacy Policy</a>
+          <a href="privacy/#data-deletion">Data Deletion</a>
+          <a href="license/">License</a>
+          <a href="contact/">Contact</a>
+        </nav>
+      </div>
+      <p class="footer-note">This website uses no cookies, analytics, or third-party trackers.</p>
+    </div>
+  </footer>
+</body>
 </html>
-
-<!--
-MkDocs version : 1.5.3
-Build Date UTC : 2024-02-03 03:34:00.891776+00:00
--->

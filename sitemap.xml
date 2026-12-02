@@ -1,3 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://apps-bay.github.io/Apps-Bay-Website/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://apps-bay.github.io/Apps-Bay-Website/privacy/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://apps-bay.github.io/Apps-Bay-Website/privacy/minguo-literature-android/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://apps-bay.github.io/Apps-Bay-Website/license/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://apps-bay.github.io/Apps-Bay-Website/contact/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
 </urlset>

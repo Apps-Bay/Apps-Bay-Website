@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Twinvale Daily Challenge</title>
-<meta name="description" content="A friend cleared today's Twinvale memory board. Same cards, same order. Can you beat their score?">
-<meta property="og:title" content="Can you beat my Twinvale Daily?">
+<title>Twinvale Memory Challenge</title>
+<meta name="description" content="A friend cleared a Twinvale memory board. Same cards, same order. Can you match their score?">
+<meta property="og:title" content="Can you match my Twinvale score?">
 <meta property="og:description" content="Same cards, same order. Flip, remember, and beat my score in Twinvale, the memory card adventure.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://apps-bay.github.io/Apps-Bay-Website/twinvale/challenge/icon.png">
@@ -68,12 +68,70 @@
   .hidden { display: none !important; }
   footer { margin-top: 28px; color: rgba(211,211,229,.6); font-size: 12px; }
   footer a { color: inherit; }
+  body.classic {
+    background: radial-gradient(130% 70% at 50% -10%, #2e9993, #104c60 72%, #0a344c) fixed;
+    padding: max(12px, env(safe-area-inset-top)) 10px 28px;
+  }
+  .classic main { max-width: 440px; }
+  .classic .icon, .classic #challenge { display: none; }
+  .classic .brand { margin: 0; color: #ffe7a7; }
+  .hero { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 4px auto; }
+  .mascot { display: block; width: 70px; height: 70px; flex: none;
+    background: url(fox.webp) bottom right / 200% 200% no-repeat; }
+  .hero h1 { font-size: clamp(17px,5.4vw,24px); text-align: start; margin: 0; }
+  #classicTarget { font-size: 15px; color: #ffe7a7; }
+  #instructions { font-size: 14px; color: #ddf8ed; margin: 4px 0; }
+  #classicStats { display: flex; justify-content: space-between; gap: 12px;
+    font-size: 15px; padding: 8px 6px; font-variant-numeric: tabular-nums; }
+  #board {
+    --gap: clamp(4px, 1.7vw, 8px);
+    --tile-size: min(440px, 100vw - 28px);
+    display: grid; margin: auto; gap: var(--gap);
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    max-width: min(var(--tile-size), calc(var(--columns) * 108px));
+  }
+  button { cursor: pointer; border: 0; font: inherit; }
+  .tile {
+    display: grid; place-items: center; aspect-ratio: 1; width: 100%; padding: 0;
+    touch-action: manipulation;
+    border-radius: 14%; font-size: min(58px, calc(var(--tile-size) / var(--columns) * .52));
+    font-weight: 900; line-height: 1; color: white;
+    background: linear-gradient(145deg, #32e5ec, #00b9da 45%, #008bbd);
+    box-shadow: inset 0 2px 1px #92fff9, inset 0 -3px #037ca7, 0 3px 0 #05374b;
+  }
+  .tile.up { background: #fff0d5; box-shadow: inset 0 -3px #eab66a; }
+  .tile.pair { background: #d2f6b5; box-shadow: inset 0 -3px #69b999; }
+  .tile img { width: 70%; aspect-ratio: 1; object-fit: contain; pointer-events: none; user-select: none; }
+  .tile[aria-disabled=true] { cursor: default; }
+  .tile:focus-visible, .btn:focus-visible { outline: 3px solid #ffcd60; outline-offset: 2px; }
+  #verdict { color: #ffe7a7; font-size: 18px; margin: 12px 0; }
+  #retry { width: 100%; }
+  .classic .buttons { margin-top: 16px; }
+  .classic .hint { color: #cce2e3; }
+  @media (prefers-reduced-motion: no-preference) {
+    .tile.up { animation: reveal .24s ease-out; }
+    .tile.pair { animation: match .32s ease-out; }
+    @keyframes reveal { from { transform: rotateY(80deg); } }
+    @keyframes match { 45% { transform: scale(1.08); } }
+  }
 </style>
 </head>
 <body>
 <main>
   <img class="icon" src="icon.png" alt="" width="88" height="88">
   <div class="brand" id="brand">Twinvale Daily</div>
+
+  <section id="classic" class="hidden">
+    <div class="hero">
+      <span class="mascot" aria-hidden="true"></span>
+      <div><h1 id="classicTitle"></h1><div id="classicTarget"></div></div>
+    </div>
+    <p id="instructions"></p>
+    <div id="classicStats"><span id="boardSize" dir="ltr"></span><span id="score" aria-live="polite"></span></div>
+    <div id="board" dir="ltr"></div>
+    <p id="verdict" role="status"></p>
+    <button class="btn gold hidden" id="retry" type="button"></button>
+  </section>
 
   <section class="card" id="challenge">
     <h1 id="title">A friend challenges you!</h1>
@@ -99,10 +157,12 @@
   <p class="hint" id="hint">Already installed? Tap “Open in Twinvale” to play the same board.</p>
 
   <footer>
-    <a href="https://apps-bay.github.io/Apps-Bay-Website/privacy/">Privacy</a> · No tracking on this page
+    <a id="privacy" href="https://apps-bay.github.io/Apps-Bay-Website/privacy/">Privacy</a> · <span id="tracking">No tracking on this page</span>
   </footer>
 </main>
 
+<script src="classic.js"></script>
+<script src="classic-play.js"></script>
 <script>
 (function () {
   "use strict";
@@ -179,6 +239,20 @@
 
   function setText(id, value) { document.getElementById(id).textContent = value; }
 
+  var privacy = {
+    en: ["Privacy", "No tracking on this page"],
+    zh: ["隐私", "此页面不追踪用户"],
+    zhHant: ["隱私", "此頁面不追蹤使用者"],
+    ja: ["プライバシー", "このページでは追跡しません"],
+    ko: ["개인정보 보호", "이 페이지는 추적하지 않습니다"],
+    fr: ["Confidentialité", "Aucun suivi sur cette page"],
+    es: ["Privacidad", "Sin seguimiento en esta página"],
+    hi: ["गोपनीयता", "इस पेज पर ट्रैकिंग नहीं होती"],
+    ar: ["الخصوصية", "لا يوجد تتبع على هذه الصفحة"]
+  }[lang];
+  setText("privacy", privacy[0]);
+  setText("tracking", privacy[1]);
+
   // The link is untrusted input: every value is validated the same way the
   // app validates it, and only ever written with textContent.
   function parseChallenge() {
@@ -201,7 +275,9 @@
   var isAndroid = /Android/i.test(ua);
   var isApple = /iPhone|iPad|iPod|Macintosh/i.test(ua);
 
-  var challenge = parseChallenge();
+  var classicMode = new URLSearchParams(window.location.search).has("classic");
+  var classic = classicMode ? ClassicChallenge.parse(window.location.search) : null;
+  var challenge = classicMode ? null : parseChallenge();
   setText("brand", t.brand);
   setText("hint", t.hint);
   setText("turnsLabel", t.turns);
@@ -226,7 +302,7 @@
     }
   }
 
-  if (!challenge) {
+  if (!challenge && !classic) {
     document.getElementById("challenge").classList.add("hidden");
     document.getElementById("invalid").classList.remove("hidden");
     open.classList.add("hidden");
@@ -234,25 +310,31 @@
     return;
   }
 
-  setText("title", t.title);
-  setText("pitch", t.pitch);
-  setText("turns", String(challenge.turns));
-  setText("seconds", String(challenge.seconds));
-  var stars = "";
-  for (var i = 0; i < 3; i++) stars += i < challenge.stars ? "★" : "☆";
-  setText("stars", stars);
-  document.getElementById("stars").style.color = "#FFD34D";
-  try {
-    setText("date", challenge.date.toLocaleDateString(document.documentElement.lang, {
-      year: "numeric", month: "long", day: "numeric", timeZone: "UTC"
-    }));
-  } catch (e) {
-    setText("date", challenge.d);
-  }
-  document.title = t.title + " · " + t.brand;
+  var query;
+  if (classic) {
+    mountClassic(classic, lang, t.title);
+    query = classic.query;
+  } else {
+    setText("title", t.title);
+    setText("pitch", t.pitch);
+    setText("turns", String(challenge.turns));
+    setText("seconds", String(challenge.seconds));
+    var stars = "";
+    for (var i = 0; i < 3; i++) stars += i < challenge.stars ? "★" : "☆";
+    setText("stars", stars);
+    document.getElementById("stars").style.color = "#FFD34D";
+    try {
+      setText("date", challenge.date.toLocaleDateString(document.documentElement.lang, {
+        year: "numeric", month: "long", day: "numeric", timeZone: "UTC"
+      }));
+    } catch (e) {
+      setText("date", challenge.d);
+    }
+    document.title = t.title + " · " + t.brand;
 
-  var query = "d=" + encodeURIComponent(challenge.d) +
-      "&t=" + challenge.turns + "&s=" + challenge.seconds + "&r=" + challenge.stars;
+    query = "d=" + encodeURIComponent(challenge.d) +
+        "&t=" + challenge.turns + "&s=" + challenge.seconds + "&r=" + challenge.stars;
+  }
   open.textContent = t.open;
   if (isAndroid) {
     // Opens the game if installed, otherwise falls through to Google Play.
